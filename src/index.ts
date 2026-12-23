@@ -95,7 +95,7 @@ function createServer(
 	);
 
 	// Register Health Check Service
-	// biome-ignore lint: accessing nested proto package
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- accessing nested proto package
 	const healthService = (healthProto.grpc as any).health.v1.Health.service;
 	server.addService(
 		healthService,

@@ -14,6 +14,9 @@ jobs:
       - name: Run tests
         uses: takumi3488/mygha/bun/test@88633187deff4f82fd7b02d12c52d903ea54d839 # main
 
+      - name: Check types
+        run: bun run proto:generate && bun run typecheck
+
   e2e-test:
     runs-on: ubuntu-latest
     steps:

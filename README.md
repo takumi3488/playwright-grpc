@@ -168,6 +168,9 @@ bun run lint
 
 # Auto-fix issues
 bun run lint:fix
+
+# Check types (needs the generated proto types)
+bun run typecheck
 ```
 
 ## Support
