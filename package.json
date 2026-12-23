@@ -5,31 +5,28 @@
   "version": "0.0.7",
   "scripts": {
     "start": "bun run src/index.ts",
-    "lint": "biome check ./src",
-    "lint:fix": "biome check --write --unsafe ./src",
+    "fmt": "bun fmt --no-script --check",
+    "fmt:fix": "bun fmt --no-script",
+    "lint": "bun fmt --no-script --check && bun lint --no-script --max-warnings=0",
+    "lint:fix": "bun fmt --no-script && bun lint --no-script --fix --max-warnings=0",
+    "typecheck": "bun check",
     "proto:generate": "proto-loader-gen-types --longs=String --enums=String --defaults --oneofs --grpcLib=@grpc/grpc-js --outDir=src/infrastructure/grpc/generated proto/browser_proxy/v1/browser_proxy.proto proto/grpc/health/v1/health.proto",
     "test": "bun test"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
     "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^5.0.0 || ^6.0.0 || ^7.0.0"
   },
   "dependencies": {
     "@grpc/grpc-js": "^1.14.0",
     "@grpc/proto-loader": "^0.8.0",
-    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/api": "^1.10.0",
     "@opentelemetry/auto-instrumentations-node": "^0.84.0",
     "@opentelemetry/exporter-trace-otlp-grpc": "^0.302.0",
     "@opentelemetry/exporter-trace-otlp-http": "^0.302.0",
     "@opentelemetry/instrumentation-grpc": "^0.302.0",
     "@opentelemetry/resources": "^2.2.0",
     "@opentelemetry/sdk-node": "^0.302.0",
-    "@opentelemetry/sdk-trace-node": "^2.2.0",
     "@opentelemetry/semantic-conventions": "^1.38.0",
-    "@typescript/native-preview": "^7.0.0-dev.20251022.1",
-    "playwright": "^1.56.1"
+    "playwright": "^1.66.1"
   }
 }

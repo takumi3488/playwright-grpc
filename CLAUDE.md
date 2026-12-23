@@ -22,9 +22,12 @@ bun test              # Run all tests
 bun test:watch        # Run tests in watch mode
 bun test:coverage     # Run tests with coverage
 
-# Linting
-bun run lint          # Check for issues
+# Formatting and linting (bun fmt / bun lint)
+bun run lint          # Check formatting and lint issues
 bun run lint:fix      # Auto-fix issues
+
+# Type checking (run proto:generate first)
+bun run typecheck
 
 # Protocol Buffers
 bun run proto:generate # Generate TypeScript type definitions from proto files
@@ -61,11 +64,11 @@ The codebase follows Clean Architecture with these layers (from innermost to out
 
 ## Code Style
 
-- **Indentation**: Tabs (enforced by Biome)
+- **Indentation**: Tabs (enforced by `bun fmt`)
 - **Quotes**: Double quotes
 - **TypeScript**: Strict mode enabled
 - **Module System**: ESNext with bundler resolution
-- Import organization is automated via Biome
+- Import organization is automated via `bun fmt` (`[fmt.sortImports]` in `bunfig.toml`)
 
 ## Development Workflow
 
@@ -73,7 +76,8 @@ The codebase follows Clean Architecture with these layers (from innermost to out
 1. Run `bun test` to execute all unit tests
 2. Run `bun run lint` to check for code style and quality issues
 3. Use `bun run lint:fix` to automatically fix issues when possible
-4. Update this `CLAUDE.md` file if you introduce new architectural patterns, commands, or conventions that future instances should know about
+4. Run `bun run typecheck` to check types (the Docker build fails on type errors)
+5. Update this `CLAUDE.md` file if you introduce new architectural patterns, commands, or conventions that future instances should know about
 
 ## Testing
 

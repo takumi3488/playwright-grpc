@@ -362,6 +362,7 @@ export class PlaywrightAdapter {
 		} catch (error) {
 			throw new Error(
 				`Failed to capture screenshot: ${error instanceof Error ? error.message : String(error)}`,
+				{ cause: error },
 			);
 		}
 	}

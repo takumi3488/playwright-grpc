@@ -2,7 +2,6 @@ import { getNodeAutoInstrumentations } from "@opentelemetry/auto-instrumentation
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-grpc";
 import { GrpcInstrumentation } from "@opentelemetry/instrumentation-grpc";
 import { NodeSDK } from "@opentelemetry/sdk-node";
-import { BatchSpanProcessor } from "@opentelemetry/sdk-trace-node";
 
 let sdk: NodeSDK | null = null;
 
@@ -22,7 +21,6 @@ export function initTracing(): void {
 	sdk = new NodeSDK({
 		serviceName: "playwright-grpc",
 		traceExporter,
-		spanProcessor: new BatchSpanProcessor(traceExporter),
 		instrumentations: [
 			new GrpcInstrumentation(),
 			getNodeAutoInstrumentations({
