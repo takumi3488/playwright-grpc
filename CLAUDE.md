@@ -90,6 +90,12 @@ The project includes comprehensive unit tests for all layers:
 
 Test files are located next to their implementation files with a `.test.ts` extension.
 
+## Tracing
+
+- Spans are created explicitly by a gRPC server interceptor (`src/infrastructure/telemetry/`). Auto-instrumentation does not produce spans in this Bun app, so do not rely on it
+- Span data is limited to the RPC name, gRPC status, duration and URL host name. Never record other request or response fields, full URLs, session IDs or error messages
+- Tracing is off unless `OTEL_EXPORTER_OTLP_ENDPOINT` is set
+
 ## Protocol Buffers
 
 - **Proto files**: Place in `proto/` directory
