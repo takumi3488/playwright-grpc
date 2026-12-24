@@ -86,6 +86,13 @@ The application can be configured using the following environment variables:
 | `PORT` | gRPC server port number | `50051` |
 | `HOST` | gRPC server host address | `0.0.0.0` |
 | `SHUTDOWN_TIMEOUT_MS` | Graceful shutdown timeout in milliseconds | `30000` |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | OTLP/gRPC collector, e.g. `http://collector:4317`. Tracing is off when unset. Without a scheme TLS is used | unset |
+| `OTEL_EXPORTER_OTLP_HEADERS` | Headers sent to the collector as gRPC metadata (`key=value,key2=value2`) | unset |
+| `OTEL_SERVICE_NAME` | Service name of the spans | `playwright-grpc` |
+
+### Tracing
+
+One server span is recorded per gRPC call. It holds the RPC name, the gRPC status code, the duration and the host name of the requested URL (not for IP addresses). Request and response contents, full URLs and error messages are never recorded.
 
 **Example:**
 

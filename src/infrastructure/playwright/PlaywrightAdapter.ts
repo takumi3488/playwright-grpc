@@ -1,4 +1,3 @@
-import { trace } from "@opentelemetry/api";
 import type { BrowserContext, Page } from "playwright";
 import { chromium } from "playwright";
 import {
@@ -87,15 +86,6 @@ export class PlaywrightAdapter {
 				console.error(
 					`[RequestFailed] URL: ${request.url()}, Reason: ${failureText}`,
 				);
-
-				// Add event to active span if available
-				const activeSpan = trace.getActiveSpan();
-				if (activeSpan) {
-					activeSpan.addEvent("request_failed", {
-						"request.url": request.url(),
-						"request.failure_reason": failureText,
-					});
-				}
 			});
 		}
 

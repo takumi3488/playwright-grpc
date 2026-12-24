@@ -1,11 +1,3 @@
-import {
-	initTracing,
-	shutdownTracing,
-} from "./infrastructure/telemetry/tracing";
-
-// Initialize OpenTelemetry before other imports
-initTracing();
-
 import { resolve } from "node:path";
 import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
@@ -21,6 +13,10 @@ import {
 import type { ProtoGrpcType } from "./infrastructure/grpc/generated/browser_proxy";
 import { PlaywrightAdapter } from "./infrastructure/playwright";
 import { InMemorySessionRepository } from "./infrastructure/repositories";
+import {
+	initTracing,
+	shutdownTracing,
+} from "./infrastructure/telemetry/tracing";
 import {
 	BrowserProxyController,
 	HealthController,
@@ -84,7 +80,7 @@ function createServer(
 	browserProxyController: BrowserProxyController,
 	healthController: HealthController,
 ): grpc.Server {
-	const server = new grpc.Server();
+	const server = new grpc.Server({ interceptors: initTracing() });
 	const browserProxyProto = loadProtoDefinition();
 	const healthProto = loadHealthProtoDefinition();
 
@@ -170,9 +166,6 @@ async function shutdown(
 					}
 				});
 			});
-
-			// Shutdown OpenTelemetry tracing
-			await shutdownTracing();
 		} catch (error) {
 			console.error("Error during graceful shutdown:", error);
 			throw error;
@@ -180,7 +173,12 @@ async function shutdown(
 	})();
 
 	// Race between shutdown and timeout
-	await Promise.race([shutdownPromise, timeoutPromise]);
+	try {
+		await Promise.race([shutdownPromise, timeoutPromise]);
+	} finally {
+		// Send the remaining spans, also after a timeout or a failed shutdown
+		await shutdownTracing();
+	}
 }
 
 /**
